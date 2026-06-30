@@ -310,7 +310,7 @@ uint8_t ESC_checkmbx (uint8_t state)
    ESC_read (ESCREG_SM1, (void *) &ESCvar.SM[1], sizeof (ESCvar.SM[1]));
    SM = (_ESCsm2 *) & ESCvar.SM[0];
    if ((etohs (SM->PSA) != ESC_MBX0_sma) || (etohs (SM->Length) != ESC_MBX0_sml)
-       || (SM->Command != ESC_MBX0_smc) || (ESCvar.SM[0].ECsm == 0))
+       || (SM->Command != ESC_MBX0_smc) ) // || (ESCvar.SM[0].ECsm == 0))
    {
       ESCvar.SMtestresult = SMRESULT_ERRSM0;
       ESC_SMdisable (0);
@@ -319,7 +319,7 @@ uint8_t ESC_checkmbx (uint8_t state)
    }
    SM = (_ESCsm2 *) & ESCvar.SM[1];
    if ((etohs (SM->PSA) != ESC_MBX1_sma) || (etohs (SM->Length) != ESC_MBX1_sml)
-       || (SM->Command != ESC_MBX1_smc) || (ESCvar.SM[1].ECsm == 0))
+       || (SM->Command != ESC_MBX1_smc) ) // || (ESCvar.SM[1].ECsm == 0))
    {
       ESCvar.SMtestresult = SMRESULT_ERRSM1;
       ESC_SMdisable (0);
